@@ -1,332 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Get TID App</title>
-
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- =====================================================
-     SoftPOS Mode Switcher
-     ===================================================== -->
-<div class="mode-switcher">
-
-  <label class="switch">
-    <input type="checkbox" id="modeToggle" checked>
-    <span class="slider"></span>
-  </label>
-
-  <span id="modeLabel">Payzy SoftPos</span>
-
-</div>
-
-
-<!-- =====================================================
-     Main Actions
-     ===================================================== -->
-<div class="top-bar">
-
-
-  <!-- =================================================
-       Get TID
-       ================================================= -->
-  <div class="button-text">
-
-    <button type="button" id="getTidBtn">
-      getTid
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>
+   Payzy SoftPOS V2
+  </title>
+  <link href="style.css" rel="stylesheet">
+ </head>
+ <body>
+  <main>
+   <header>
+    <h1>
+     Payzy SoftPOS
+    </h1>
+    <span>
+     AADE V2
+    </span>
+   </header>
+   <div class="actions">
+    <button data-action="sale">
+     SALE
     </button>
-
-    <div id="tidText1">
-      With GetTID button, the user can retrieve the TID
-      of the SoftPOS that the merchant is working with.
-    </div>
-
-  </div>
-
-
-  <!-- =================================================
-       Sale V2
-       ================================================= -->
-  <div class="button-text sale-section">
-
-    <div class="section-title">
-      Sale V2
-    </div>
-
-
-    <!-- =============================================
-         Sale V2 Payment Options
-         ============================================= -->
-    <div class="sale-buttons">
-
-      <!-- Standard Sale V2 -->
-      <!-- No PaymentType parameter -->
-      <button type="button" id="getTidBtn2">
-        Standard
-      </button>
-
-
-      <!-- Card Sale V2 -->
-      <!-- PaymentType = 0 -->
-      <button type="button" id="saleCardBtn">
-        Card
-      </button>
-
-
-      <!-- IRIS Sale V2 -->
-      <!-- PaymentType = 1 -->
-      <button type="button" id="saleIrisBtn">
-        IRIS
-      </button>
-
-    </div>
-
-
-    <div id="tidText2" class="sale-description">
-      Start an App2App Sale V2 transaction.
-      Choose Standard, Card (PaymentType=0), or IRIS (PaymentType=1).
-    </div>
-
-  </div>
-
-
-  <!-- =================================================
-       Void V2
-       ================================================= -->
-  <div class="button-text">
-
-    <button type="button" id="getTidBtn3">
-      Start Void V2
+    <button data-action="void">
+     VOID
     </button>
-
-    <div id="tidText3">
-      With this button the user can initiate a void
-      transaction with V2 protocol.
-    </div>
-
-  </div>
-
-
-  <!-- =================================================
-       Refund V2
-       ================================================= -->
-  <div class="button-text">
-
-    <button type="button" id="getTidBtn4">
-      Start Refund V2
+    <button data-action="refund">
+     REFUND
     </button>
-
-    <div id="tidText4">
-      With this button the user can initiate a refund
-      transaction with V2 protocol.
+   </div>
+   <div class="actions">
+    <button data-action="tid">
+     GET TID
+    </button>
+    <button data-action="status">
+     TRANSACTION STATUS
+    </button>
+   </div>
+   <div class="actions">
+    <button data-action="card">
+     PAY WITH CARD
+    </button>
+    <button data-action="iris">
+     PAY WITH IRIS
+    </button>
+   </div>
+   <div class="fields">
+    <label>
+     Amount
+     <input id="amount" inputmode="decimal" placeholder="Amount">
+    </label>
+    <label>
+     Currency
+     <input id="currency" value="EUR">
+    </label>
+    <label>
+     Tip
+     <input id="tip" inputmode="decimal">
+    </label>
+    <label>
+     Installments
+     <input id="installments" inputmode="numeric">
+    </label>
+    <label>
+     Email
+     <input id="email" type="email">
+    </label>
+    <label>
+     TID
+     <input id="tid">
+    </label>
+    <label class="wide">
+     Phone number
+     <input id="phone" type="tel">
+    </label>
+    <label class="wide">
+     Initial transaction ID (mreceipts)
+     <input id="initialTransaction">
+    </label>
+    <label class="wide">
+     UID
+     <input id="uid">
+    </label>
+    <label class="wide">
+     Original UID
+     <input id="originalUid">
+    </label>
+   </div>
+   <section class="get-tid">
+    <h2>
+     Get TID parameters
+    </h2>
+    <label>
+     Active
+     <select id="active">
+      <option value>
+       Not Sent
+      </option>
+      <option value="true">
+       True
+      </option>
+      <option value="false">
+       False
+      </option>
+     </select>
+    </label>
+    <div hidden id="extra">
+     <label>
+      OrderID
+      <input id="orderId">
+     </label>
+     <label>
+      SchemeType
+      <select id="schemeType">
+       <option>
+        0
+       </option>
+       <option>
+        1
+       </option>
+      </select>
+     </label>
+     <label>
+      redirectURL
+      <input id="redirectUrl" type="url">
+     </label>
     </div>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     Sale V2 Modal
-
-     Used by:
-     - Standard
-     - Card
-     - IRIS
-     ===================================================== -->
-<div id="saleModal" class="modal">
-
-  <div class="modal-content">
-
-    <h2>Enter Sale Amount</h2>
-
-
-    <input
-            type="number"
-            id="saleAmount"
-            placeholder="Sale Amount (required)"
-            inputmode="decimal"
-            required
-    >
-
-
-    <input
-            type="number"
-            id="tipAmount"
-            placeholder="Tip (optional)"
-            inputmode="decimal"
-    >
-
-
-    <input
-            type="number"
-            id="installments"
-            placeholder="Installments (optional)"
-            inputmode="numeric"
-    >
-
-
-    <input
-            type="email"
-            id="email"
-            placeholder="Email (optional)"
-            inputmode="email"
-    >
-
-
-    <input
-            type="tel"
-            id="phone"
-            placeholder="Phone (optional)"
-            inputmode="tel"
-    >
-
-
-    <div class="modal-buttons">
-
-      <button type="button" id="cancelModal">
-        Cancel
-      </button>
-
-      <button type="button" id="confirmModal">
-        Confirm
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     Void V2 Modal
-     ===================================================== -->
-<div id="uidModal" class="modal">
-
-  <div class="modal-content">
-
-    <h2>Enter Original UID</h2>
-
-
-    <input
-            type="text"
-            id="originalUID"
-            placeholder="Original UID (required)"
-            required
-    >
-
-
-    <input
-            type="email"
-            id="customerEmail"
-            placeholder="Customer Email (optional)"
-            inputmode="email"
-    >
-
-
-    <input
-            type="tel"
-            id="customerPhone"
-            placeholder="Customer Phone (optional)"
-            inputmode="tel"
-    >
-
-
-    <div class="modal-buttons">
-
-      <button type="button" id="cancelUIDModal">
-        Cancel
-      </button>
-
-      <button type="button" id="confirmUIDModal">
-        Confirm
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     Refund V2 Modal
-     ===================================================== -->
-<div id="fourthModal" class="modal">
-
-  <div class="modal-content">
-
-    <h2>Enter Transaction Details</h2>
-
-
-    <input
-            type="number"
-            id="fourthAmount"
-            placeholder="Amount (required)"
-            inputmode="decimal"
-            required
-    >
-
-
-    <input
-            type="number"
-            id="fourthInstallments"
-            placeholder="Installments (optional)"
-            inputmode="numeric"
-    >
-
-
-    <input
-            type="tel"
-            id="fourthPhone"
-            placeholder="Customer Phone (optional)"
-            inputmode="tel"
-    >
-
-
-    <input
-            type="email"
-            id="fourthEmail"
-            placeholder="Customer Email (optional)"
-            inputmode="email"
-    >
-
-
-    <input
-            type="text"
-            id="fourthInitialTransaction"
-            placeholder="Initial Transaction (optional)"
-    >
-
-
-    <div class="modal-buttons">
-
-      <button type="button" id="cancelFourthModal">
-        Cancel
-      </button>
-
-      <button type="button" id="confirmFourthModal">
-        Confirm
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     JavaScript
-     ===================================================== -->
-<script src="script.js"></script>
-
-</body>
+   </section>
+   <div class="log-heading">
+    <h2>
+     Transaction logs
+    </h2>
+    <button id="clear">
+     Clear logs
+    </button>
+   </div>
+   <pre aria-live="polite" id="logs"></pre>
+   <p class="note">
+    Test provider data only. Launches the installed COSMOTE debug app on Android.
+   </p>
+  </main>
+  <script src="script.js">
+  </script>
+ </body>
 </html>
